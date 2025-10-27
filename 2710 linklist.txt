@@ -1,0 +1,82 @@
+class ComputerNode:
+    def __init__(self, computer_name, ram, storage):
+        self.computer_name = computer_name
+        self.ram = ram
+        self.storage = storage
+        self.next = None
+
+# Node for desks
+class DeskNode:
+    def __init__(self, desk_name):
+        self.desk_name = desk_name
+        self.computers = None
+        self.next = None
+
+# Linked list for desks
+class DeskList:
+    def __init__(self):
+        self.head = None
+
+    def add_desk(self, desk_name):
+        new_desk = DeskNode(desk_name)
+        if self.head is None:
+            self.head = new_desk
+        else:
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            temp.next = new_desk
+
+    def find_desk(self, desk_name):
+        temp = self.head
+        while temp:
+            if temp.desk_name == desk_name:
+                return temp
+            temp = temp.next
+        return None
+
+    def add_computer(self, desk_name, computer_name, ram, storage):
+        desk = self.find_desk(desk_name)
+        if desk is None:
+            print(f"Masa adı '{desk_name}' bulunamadı.")
+            return
+        new_computer = ComputerNode(computer_name, ram, storage)
+        if desk.computers is None:
+            desk.computers = new_computer
+        else:
+            temp = desk.computers
+            while temp.next:
+                temp = temp.next
+            temp.next = new_computer
+
+    def display(self):
+        temp_desk = self.head
+        while temp_desk:
+            print(f"\nMasa: {temp_desk.desk_name}")
+            if temp_desk.computers is None:
+                print(" bilgisayar eklenmemiş.")
+            else:
+                temp_computer = temp_desk.computers
+                while temp_computer:
+                    performance = temp_computer.ram * 0.4 + temp_computer.storage * 0.6
+                    print(f"   pc: {temp_computer.computer_name} | ram: {temp_computer.ram} gb | depolama: {temp_computer.storage} gb | performans: {performance:.2f}")
+                    temp_computer = temp_computer.next
+            temp_desk = temp_desk.next
+
+
+# -------------------------
+# Example usage
+# -------------------------
+desks = DeskList()
+
+# add desk
+desks.add_desk("Masa 1")
+desks.add_desk("Masa 2")
+
+# add computers
+desks.add_computer("Masa 1", "Dell ", 8, 512)
+desks.add_computer("Masa 1", "HP ", 16, 1024)
+desks.add_computer("Masa 2", "Lenovo ", 12, 512)
+
+# display all
+desks.display()
